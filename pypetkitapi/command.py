@@ -78,6 +78,9 @@ class LitterCommand(StrEnum):
 
     RESET_N50_DEODORIZER = "reset_deodorizer"
     # T5/T6 N60 does not have this command, must use control_device
+    RESET_N60_DEODORIZER = (
+        "reset_n60_deodorizer"  # T6/T7 purificationReset (T5 uses control_device)
+    )
 
 
 class PetCommand(StrEnum):
@@ -732,7 +735,14 @@ ACTIONS_MAP = {
         params=lambda device: {
             "deviceId": device.id,
         },
-        supported_device=[T4, T5, T6],
+        supported_device=[T4, T5],
+    ),
+    LitterCommand.RESET_N60_DEODORIZER: CmdData(
+        endpoint=PetkitEndpoint.PURIFICATION_RESET,
+        params=lambda device: {
+            "deviceId": device.id,
+        },
+        supported_device=[T6, T7],
     ),
     PetCommand.UPDATE_USAGE_RECORD: CmdData(
         endpoint=PetkitEndpoint.UPDATE_RECORD,

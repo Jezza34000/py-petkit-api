@@ -226,6 +226,7 @@ class PetkitEndpoint(StrEnum):
     # Fountain & Litter Box
     CONTROL_DEVICE = "controlDevice"
     GET_WORK_RECORD = "getWorkRecord"
+    PURIFICATION_RESET = "purificationReset"  # For T6 (and T7) N60
 
     # Fountain video AI
     RESET_FILTER_FOUNTAIN = "filterReset"
