@@ -80,9 +80,7 @@ class MediaManager:
     def _add_media_to_table(self, media_file: MediaFile) -> None:
         """Add file to index"""
         self.media_table.append(media_file)
-        index_key = (
-            media_file.event_id, media_file.event_type, media_file.media_type
-        )
+        index_key = (media_file.event_id, media_file.event_type, media_file.media_type)
         self._media_index[index_key] = media_file
 
     def clear_media_table(self) -> None:
@@ -95,7 +93,9 @@ class MediaManager:
         self._media_index.clear()
         for media_file in self.media_table:
             index_key = (
-                media_file.event_id, media_file.event_type, media_file.media_type
+                media_file.event_id,
+                media_file.event_type,
+                media_file.media_type,
             )
             self._media_index[index_key] = media_file
 

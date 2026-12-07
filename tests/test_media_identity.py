@@ -77,8 +77,6 @@ class TestMediaIdentity(unittest.IsolatedAsyncioTestCase):
                 image.parent.mkdir(parents=True, exist_ok=True)
                 image.write_bytes(b"test")
                 await self.manager.gather_all_media_from_disk(root, self.device_id)
-                expected = (
-                    [self.waste] if event_type == RecordType.TOILETING else []
-                )
+                expected = [self.waste] if event_type == RecordType.TOILETING else []
                 self.assertEqual(await self._missing(MediaType.IMAGE), expected)
             self.assertEqual(len(self.manager._media_index), 2)
