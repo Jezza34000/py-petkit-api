@@ -590,15 +590,15 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.4.0"
+version = "4.6.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15'",
     "python_full_version >= '3.11' and python_full_version < '3.15'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/d7/4550cf95736e8392ac51d474c99985c279abb5305b425437a9defb5639f7/filelock-4.4.0.tar.gz", hash = "sha256:231bf6e3e9e5802ef2f37bc67e03d0d8e9f2464090f31799f209bd49a9932aff", size = 750273, upload-time = "2026-12-09T02:27:50.024Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/12/dd/24042b44033a30ca2a7f5cf64ae40fd33b3469508dcc60844805a6c40467/filelock-4.6.0.tar.gz", hash = "sha256:2551a23c23cc31420d022ffcbba97c6fc6999a1abb40a2ddeda38a72b91028c5", size = 771239, upload-time = "2026-12-14T16:40:31.527Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e3/88/614af9f7f73746f5fb3676485db921d8f9ca2be66c472f001d3bcbbb90a2/filelock-4.4.0-py3-none-any.whl", hash = "sha256:3f358d2245d3f320aded769a649944f75dfa20471b071d2f3ae2702b7c5f1029", size = 245523, upload-time = "2026-12-09T02:27:48.455Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/35/d72bd04a1be8d06047cb25274cd7e3f368b7a0cb8757d47bedc01042fcff/filelock-4.6.0-py3-none-any.whl", hash = "sha256:3ace890db0e3a1ac9491681fc86467f5f48cef4c90ffb82a2692aedd52f6fb15", size = 249819, upload-time = "2026-12-14T16:40:29.761Z" },
 ]
 
 [[package]]
@@ -1675,7 +1675,7 @@ version = "1.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "filelock", version = "4.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "filelock", version = "4.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b0/73/54993df8fc57e906dc9b7e01d1d9b0b2d3eb0ce3190639e33dccb12853f7/python_discovery-1.6.2.tar.gz", hash = "sha256:cd1738ca1d37c86ef9d0b654dd46fcee1e41c97c6add12575e8501ced39afdb4", size = 86921, upload-time = "2026-10-10T01:24:27.912Z" }
 wheels = [
@@ -1928,7 +1928,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "distlib" },
     { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "filelock", version = "4.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "filelock", version = "4.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "platformdirs" },
     { name = "python-discovery" },
