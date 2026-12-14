@@ -36,7 +36,7 @@ repos:
       - id: black
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff
         args:
@@ -76,7 +76,7 @@ repos:
           - types-m3u8
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.20.1
+    rev: 45.35.1
     hooks:
       - id: renovate-config-validator
 
