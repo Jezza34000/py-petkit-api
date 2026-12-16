@@ -74,13 +74,13 @@ class MediaManager:
     def __init__(self, **kwargs: Any):
         """Media Manager init"""
         self.media_table: list[MediaFile] = []
-        self._media_index: dict[tuple[str, MediaType], MediaFile] = {}
+        self._media_index: dict[tuple[str, RecordType, MediaType], MediaFile] = {}
         self._debug_test = kwargs.get(PTK_DBG, False)
 
     def _add_media_to_table(self, media_file: MediaFile) -> None:
         """Add file to index"""
         self.media_table.append(media_file)
-        index_key = (media_file.event_id, media_file.media_type)
+        index_key = (media_file.event_id, media_file.event_type, media_file.media_type)
         self._media_index[index_key] = media_file
 
     def clear_media_table(self) -> None:
@@ -92,7 +92,11 @@ class MediaManager:
         """Rebuild index."""
         self._media_index.clear()
         for media_file in self.media_table:
-            index_key = (media_file.event_id, media_file.media_type)
+            index_key = (
+                media_file.event_id,
+                media_file.event_type,
+                media_file.media_type,
+            )
             self._media_index[index_key] = media_file
 
     async def gather_all_media_from_cloud(
@@ -286,12 +290,16 @@ class MediaManager:
         return bool(
             source
             and media_type in dl_types
-            and not self._media_exists(media_cloud.event_id, media_type)
+            and not self._media_exists(
+                media_cloud.event_id, media_cloud.event_type, media_type
+            )
         )
 
-    def _media_exists(self, event_id: str, media_type: MediaType) -> bool:
+    def _media_exists(
+        self, event_id: str, event_type: RecordType, media_type: MediaType
+    ) -> bool:
         """Check if media exists - O(1) lookup."""
-        index_key = (event_id, media_type)
+        index_key = (event_id, event_type, media_type)
         return index_key in self._media_index
 
     @staticmethod
