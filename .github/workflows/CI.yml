@@ -63,6 +63,6 @@ jobs:
         run: tox run -e py
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@59db25f34e16620e48ab4bb9e4a5dce155cb5432 # v8
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
