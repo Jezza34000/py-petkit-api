@@ -584,17 +584,23 @@ class PetKitClient:
         )
         self.account_data = [AccountData(**account) for account in response]
 
-        # Fetch shared devices for groups with empty device lists
+        # The family list only includes owned devices, even in mixed groups.
         for account in self.account_data:
-            if not account.device_list:
-                shared_devices = await self._get_shared_devices(account)
-                if shared_devices:
-                    account.device_list = shared_devices
-                    _LOGGER.info(
-                        "Discovered %d shared device(s) in group %s",
-                        len(shared_devices),
-                        account.group_id,
-                    )
+            owned = account.device_list or []
+            known_ids = {device.device_id for device in owned}
+            added = []
+            for device in await self._get_shared_devices(account):
+                if device.device_id not in known_ids:
+                    known_ids.add(device.device_id)
+                    added.append(device)
+
+            if added:
+                account.device_list = [*owned, *added]
+                _LOGGER.info(
+                    "Discovered %d shared device(s) in group %s",
+                    len(added),
+                    account.group_id,
+                )
 
         await self.get_device_info()
 
