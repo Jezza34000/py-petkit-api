@@ -76,7 +76,7 @@ repos:
           - types-m3u8
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.47.1
+    rev: 45.57.0
     hooks:
       - id: renovate-config-validator
 
